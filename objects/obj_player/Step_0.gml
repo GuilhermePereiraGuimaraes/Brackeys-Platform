@@ -1,6 +1,7 @@
 y_speed += 0.1;
 x_speed = 0;
 var _speed_image = 0.8;
+var _no_chao = place_meeting(x, y+1, obj_parent_ground);
 
 if (keyboard_check(ord("A")))
 {
@@ -11,7 +12,7 @@ else if (keyboard_check(ord("D")))
 	x_speed = 1;
 }
 
-if(place_meeting(x, y+1, obj_parent_ground))
+if(_no_chao)
 {
 	y_speed = 0;
 	if(keyboard_check(vk_space))
@@ -28,18 +29,22 @@ if(x_speed != 0)
 }
 
 
-if(y_speed < 0 && not place_meeting(x, y+1, obj_parent_ground))
+if(not _no_chao)
 {
-	sprite_index = spr_player_roll;
-	_speed_image = 0.5;
+	if(y_speed != 0)
+	{
+		sprite_index = spr_player_jump;
+	}
 }
-else if(x_speed != 0 && place_meeting(x, y+1, obj_parent_ground))
-{
-	sprite_index = spr_player_run;
-}
-else
-{
-	sprite_index = spr_player_idle;
+else{
+	if(x_speed != 0)
+	{
+		sprite_index = spr_player_run;
+	}
+	else
+	{
+		sprite_index = spr_player_idle;
+	}
 }
 
 

@@ -26,7 +26,7 @@
   ],
   "name":"spr_player_hit",
   "nineSlice":null,
-  "origin":7,
+  "origin":9,
   "parent":{
     "name":"Player",
     "path":"folders/Sprites/Player.yy",
@@ -88,7 +88,7 @@
     "visibleRange":null,
     "volume":1.0,
     "xorigin":16,
-    "yorigin":32,
+    "yorigin":30,
   },
   "swatchColours":null,
   "swfPrecision":0.5,
